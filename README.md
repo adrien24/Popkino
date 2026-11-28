@@ -30,8 +30,10 @@ Seerr, and more), Popkino adds:
 - **Update from the TV**: when a new version is published on GitHub, an "Update available" button appears on the home screen and
   installs it with the remote, without a computer or a browser.
 
-Not available in Popkino: the online services run by the Plezy project, and for now Trakt, Simkl, MDBList,
+Not available in Popkino: the online services run by the Plezy project, and for now Simkl, MDBList,
 MyAnimeList and AniList.
+
+Popkino uses Trakt but is not endorsed or certified by Trakt
 
 ## Download
 
