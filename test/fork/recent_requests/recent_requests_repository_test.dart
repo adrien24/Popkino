@@ -496,6 +496,86 @@ void main() {
     });
   });
 
+  group('invalidateList (demande-saisons-manquantes)', () {
+    test('the next rowFor asks /request again before 30 s, and the newest title comes first', () async {
+      final backend = _Backend()
+        ..requestsBody = {
+          'results': [_req(1, 'movie', 11)],
+        };
+      final s = _Setup(libraries: [films], backend: backend);
+      expect(_tmdbIds((await s.row(films))!), [11]);
+      expect(backend.requestCalls, 1);
+
+      backend.requestsBody = {
+        'results': [_req(2, 'movie', 22), _req(1, 'movie', 11)],
+      };
+      s.repo.invalidateList();
+      expect(_tmdbIds((await s.row(films))!), [22, 11]);
+      expect(backend.requestCalls, 2);
+    });
+
+    test('an invalidation while waiting restarts the load once: conclusive row, newest title first', () {
+      fakeAsync((async) {
+        final backend = _Backend();
+        final stale = Completer<http.Response>();
+        var first = true;
+        backend.requestsHandler = () {
+          if (first) {
+            first = false;
+            return stale.future;
+          }
+          return Future.value(
+            _json({
+              'results': [_req(2, 'movie', 22), _req(1, 'movie', 11)],
+            }),
+          );
+        };
+        final s = _Setup(libraries: [films], backend: backend);
+
+        ForkRowResult? result;
+        unawaited(s.result(films).then((r) => result = r));
+        async.elapse(const Duration(seconds: 1));
+        expect(backend.requestCalls, 1);
+
+        s.repo.invalidateList();
+        stale.complete(
+          _json({
+            'results': [_req(1, 'movie', 11)],
+          }),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        expect(backend.requestCalls, 2);
+        expect(result!.conclusive, isTrue);
+        expect(_tmdbIds(result!.row!), [22, 11]);
+
+        // The restarted answer is the cached one.
+        unawaited(s.row(films));
+        async.elapse(const Duration(seconds: 1));
+        expect(backend.requestCalls, 2);
+      });
+    });
+
+    test('lifts the negative cache', () async {
+      final backend = _Backend();
+      var failing = true;
+      backend.requestsHandler = () async => failing
+          ? http.Response('{"message":"x"}', 500, headers: {'content-type': 'application/json'})
+          : _json({
+              'results': [_req(1, 'movie', 11)],
+            });
+      final s = _Setup(libraries: [films], backend: backend);
+      expect(await s.row(films), isNull);
+      expect(await s.row(films), isNull);
+      expect(backend.requestCalls, 1);
+
+      failing = false;
+      s.repo.invalidateList();
+      expect(_tmdbIds((await s.row(films))!), [11]);
+      expect(backend.requestCalls, 2);
+    });
+  });
+
   group('Anime library', () {
     final backend0 = {
       'results': [

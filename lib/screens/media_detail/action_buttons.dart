@@ -367,6 +367,16 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
       ?watchlistAction,
       ?moreActionsAction,
     ];
+    final forkRequest = forkSeasonRequestAction(
+      // FORK: demande-saisons-manquantes
+      context, // FORK: demande-saisons-manquantes
+      metadata, // FORK: demande-saisons-manquantes
+      visit: this, // FORK: demande-saisons-manquantes
+      isAlive: () => _canUseDetail, // FORK: demande-saisons-manquantes
+      offline: widget.isOffline, // FORK: demande-saisons-manquantes
+      serverClient: widget.isOffline ? null : _getMediaClientForMetadata(context), // FORK: demande-saisons-manquantes
+      button: iconActionButton, // FORK: demande-saisons-manquantes
+    ); // FORK: demande-saisons-manquantes
 
     double playButtonWidthEstimate() {
       if (playButtonLabel.isEmpty) return 64.0;
@@ -436,9 +446,17 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
         final maxWidth = constraints.maxWidth;
         // TV screens are wide and D-pad focus should see every direct action.
         // On smaller online screens, hidden actions remain available from ⋮.
-        final actions = isTv || !maxWidth.isFinite || estimatedRowWidth(allActions) <= maxWidth
-            ? allActions
-            : compactActionsFor(maxWidth);
+        final actions = forkWithSeasonRequest(
+          // FORK: demande-saisons-manquantes
+          context, // FORK: demande-saisons-manquantes
+          isTv || !maxWidth.isFinite || estimatedRowWidth(allActions) <= maxWidth
+              ? allActions
+              : compactActionsFor(maxWidth), // FORK: demande-saisons-manquantes
+          allActions: allActions, // FORK: demande-saisons-manquantes
+          fork: forkRequest, // FORK: demande-saisons-manquantes
+          fits: (a) => !maxWidth.isFinite || estimatedRowWidth(a) <= maxWidth, // FORK: demande-saisons-manquantes
+          visit: this, // FORK: demande-saisons-manquantes
+        ); // FORK: demande-saisons-manquantes
         final status = tracksStatusFor(actions, maxWidth);
         if (status == null) return actionBar(actions);
         return SizedBox(

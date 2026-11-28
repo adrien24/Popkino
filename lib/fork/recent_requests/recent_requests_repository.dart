@@ -124,6 +124,9 @@ class ForkRecentRequestsRepository {
   DateTime? _failureAt;
   final FutureCoalescer<List<ForkRecentRequest>?> _listLoad = FutureCoalescer();
 
+  /// Bumped by [invalidateList]; a request list answer from an older generation never fills the cache.
+  int _listGeneration = 0;
+
   final Map<String, ForkTitleSummary> _summaries = {};
   final KeyedFutureCoalescer<String, ForkTitleSummary> _summaryLoad = KeyedFutureCoalescer();
   final _Permits _permits = _Permits(_maxDetailsInFlight);
@@ -237,6 +240,16 @@ class ForkRecentRequestsRepository {
 
   // ---------- Request list ----------
 
+  // FORK: demande-saisons-manquantes — drops the cached list (and the negative cache) so the next [rowFor] asks Seerr
+  // again; the row already shown stays in [_lastRowByLibrary] until the new one arrives.
+  void invalidateList() {
+    _listGeneration++;
+    _listAt = null;
+    _list = null;
+    _failureAt = null;
+    _listLoad.reset();
+  }
+
   Future<({List<ForkRecentRequest> list, DateTime at})?> _currentList() async {
     final now = clock.now();
     final cached = _list;
@@ -247,7 +260,10 @@ class ForkRecentRequestsRepository {
     final failedAt = _failureAt;
     if (failedAt != null && now.difference(failedAt) < _failureBackoff) return null;
 
-    final loaded = await _listLoad.run(_fetchList);
+    // FORK: demande-saisons-manquantes — an invalidation during the wait restarts the load once.
+    final generation = _listGeneration;
+    var loaded = await _listLoad.run(_fetchList);
+    if (generation != _listGeneration) loaded = await _listLoad.run(_fetchList);
     final at = _listAt;
     if (loaded == null || at == null) return null;
     return (list: loaded, at: at);
@@ -256,19 +272,22 @@ class ForkRecentRequestsRepository {
   /// Never throws: any failure (network, Seerr error, a non-JSON 200 raising a `TypeError`, a malformed page) starts
   /// the negative cache and yields null.
   Future<List<ForkRecentRequest>?> _fetchList() async {
+    final generation = _listGeneration; // FORK: demande-saisons-manquantes
     try {
       final userId = client.session.userId;
       final loading = client.getRequestsJson(take: _kRequestsTake, requestedBy: userId).then((json) {
         final list = parseRecentRequests(json, userId: userId);
         // Fills the cache even when the answer lands after the caller's timeout.
-        _list = list;
-        _listAt = clock.now();
-        _failureAt = null;
+        if (generation == _listGeneration) {
+          _list = list;
+          _listAt = clock.now();
+          _failureAt = null;
+        }
         return list;
       });
       return await loading.timeout(_listTimeout);
     } catch (e) {
-      _failureAt = clock.now();
+      if (generation == _listGeneration) _failureAt = clock.now();
       appLogger.w('RecentRequests: request list unavailable', error: e);
       return null;
     }
