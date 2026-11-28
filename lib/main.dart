@@ -1,5 +1,6 @@
 import 'package:plezy/fork/fork_features.dart'; // FORK: service Plezy retiré
 import 'package:plezy/fork/fork_identity.dart'; // FORK: identité Popkino
+import 'package:plezy/fork/season_requests/season_request_controller.dart'; // FORK: demande-saisons-manquantes
 import 'package:plezy/fork/update/fork_update_controller.dart'; // FORK: bouton-mise-a-jour
 import 'package:plezy/fork/update/sideload_flags.dart'; // FORK: bouton-mise-a-jour
 import 'dart:async';
@@ -1755,6 +1756,10 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
           ChangeNotifierProvider<ForkUpdateController>.value(
             value: ForkUpdateController.instance,
           ), // FORK: bouton-mise-a-jour — update availability, app-global
+        ChangeNotifierProvider<ForkSeasonRequestController>.value(
+          // FORK: demande-saisons-manquantes
+          value: ForkSeasonRequestController.instance, // FORK: demande-saisons-manquantes
+        ), // FORK: demande-saisons-manquantes
         Provider<StorageService>.value(value: widget.storage),
         Provider<AppDatabase>.value(value: _appDatabase),
         Provider<ConnectionRegistry>.value(value: _connections),

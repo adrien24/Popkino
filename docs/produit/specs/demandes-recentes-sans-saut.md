@@ -120,3 +120,25 @@ Décisions du PO (questions des architectes, 2026-11-28) : la grande zone d'aper
 et garde le dernier vrai titre (CA14 ; remplace une première décision « zone grise et vide », revue parce qu'elle
 aurait laissé la zone vide à chaque ouverture d'une bibliothèque sans « Continuer à regarder ») ; affiches grises avec les deux traits gris sous le rectangle, comme celles de l'accueil (CA2), à
 condition que la hauteur totale de la rangée reste celle de la vraie rangée (CA3 prime).
+
+## Livraison
+
+- Livré le 2026-11-28 : commit a4cc805f4, fusionné sur main (96011bf15) et poussé.
+- Recette sur la Fire TV Stick (2026-11-28) :
+  - affiches grises dès la première image, puis remplacées sans aucun décalage (0 pixel de différence sur le titre de
+    la rangée, la rangée du dessus et la zone d'aperçu) ; l'ancienne version montrait le saut (CA1, CA3) ;
+  - souvenir gardé après un arrêt forcé de l'app (pas après un redémarrage complet de la Fire TV) ;
+  - même taille, sans titre ni badge (CA2, CA4) ; traits gris vérifiés par les tests seulement ;
+  - démarrage 615 ms contre 585 ms (+5,1 %, dans la tolérance), fichier lu seulement à l'ouverture d'une
+    bibliothèque (CA11) ;
+  - mémoire +1,3 Mo (193,2 contre 191,9 Mo) : **accepté**, cible technique du plan et non critère de la spec,
+    0,7 % du total, référence mesurée une seule fois.
+- Couvert par les tests automatiques seulement : focus pendant la phase grise (CA10, CA10b, CA10c, non concluant à la
+  TV car elle dure ~1 s), zone d'aperçu sans « Continuer à regarder » (CA14), panne d'Overseerr et délai de 10 s
+  (CA6, CA6b), oubli (CA5), changement de compte (CA13), réouverture en moins de 30 s (CA9), Jellyfin (CA12).
+- Tests manuels proposés à l'utilisateur, pas encore faits :
+  1. redémarrer complètement la Fire TV, ouvrir Séries : affiches grises aussitôt ;
+  2. bibliothèque avec des demandes mais sans « Continuer à regarder » : la zone du haut montre un vrai titre ;
+  3. ouvrir Séries et appuyer aussitôt plusieurs fois sur Bas : le curseur reste visible et ne saute pas ;
+  4. Overseerr coupé : affiches grises retirées en ~10 s, sans message ; relancé : la rangée revient ;
+  5. fermer puis rouvrir Séries en moins de 30 s : vraies affiches directement.

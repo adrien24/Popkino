@@ -188,3 +188,18 @@ il porte un propriétaire haché (SHA-256 tronqué) et devient vide quand ce pro
 d'une autre version est supprimé et ignoré. Jamais de `JsonPref` pour ces données.
 Conséquences : aucun coût au démarrage, aucune donnée sauvegardée hors de l'appareil (formulaire Sécurité des données
 inchangé), et un cache vidé par le système ramène simplement au comportement sans souvenir.
+
+## D15 (exception) — Règle copiée d'un `State` privé upstream (2026-11-28)
+Contexte : `demande-saisons-manquantes` a besoin de la règle « saison demandable » de la fenêtre de demande Seerr.
+Elle est faite de méthodes d'instance du `State` privé `_SeerrRequestSheetState` (`_seasonBlockedLabel`,
+`_activeRequests`, `_failedRequests`, `_variantStatus`), qui lisent son état (`_mediaInfo`, `_is4k`, `_product`).
+L'exposer par une méthode `ForFork` obligerait à déplacer environ 40 lignes de `seerr_request_sheet.dart`, un
+fichier très remanié upstream.
+Décision : quand la capacité visée est faite de méthodes d'instance d'un `State` privé, et non d'une classe de
+service, le fork peut la recopier en **fonction pure** dans `lib/fork/`. Un commentaire nomme la source copiée
+(fichier et méthodes). C'est permis à une condition : un **test de parité** de `test/fork/` exerce le vrai widget
+upstream sur une matrice de cas et compare son résultat à celui de la copie. Le premier cas est
+`lib/fork/season_requests/season_request_availability.dart` et `test/fork/season_requests/parity_test.dart`.
+Conséquences : une divergence de l'upstream fait échouer le test au lieu de passer inaperçue ; à la fusion, on
+adapte la copie (ou le test, si seuls les éléments testés du widget ont été renommés). D15 reste la règle par défaut
+pour les classes de service.
