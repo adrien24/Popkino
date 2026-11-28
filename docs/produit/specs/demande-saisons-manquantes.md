@@ -125,3 +125,29 @@ Décisions du PO (questions de l'architecte app, 2026-11-28) : condition d'affic
 (4K hors périmètre) ; pas d'entrée de secours dans le menu « ⋮ » (choix de l'utilisateur : rangée de boutons
 seulement), mais la recette vérifie que le bouton tient dans la rangée sur la Fire TV Stick pour une série
 partielle avec le plus de boutons possible (CA1c) ; séries sans TMDB : idée au backlog.
+
+## Livraison
+
+- Livré le 2026-11-28 : commit c35c8ef91, fusionné sur main (a08f6a0c2, puis 2e3c0f63d) et poussé.
+- Recette sur la Fire TV Stick (2026-11-28), sur The Handmaid's Tale (série « Partiel ») :
+  - bouton « Demander » en dernier, après « ⋮ », arrivé ~360 ms après les autres sans déplacer le focus (CA1, CA3) ;
+    il tient dans la rangée avec tous les autres boutons : Lire, bande-annonce, lecture aléatoire, téléchargement,
+    vu, favori, « ⋮ » (CA1c) ;
+  - fenêtre : saisons 1 à 5 « Disponible » non cochables, pas de saison 0, focus sur la saison 6 ; Retour ferme sans
+    rien demander et rend le focus au bouton (CA4, CA5, CA11) ;
+  - **vraie demande de la saison 6 seulement**, acceptée par Overseerr, message « Demande envoyée », focus sur
+    « Demander » (CA6) ;
+  - réouverture de la fenêtre : « Tout est déjà disponible ou demandé. », comme dans Explorer (CA7, formulation
+    corrigée pour suivre CA4) ;
+  - série en tête de « Demandes récentes » avec le badge « Partiel » (CA8) ; plus de bouton à la réouverture de la
+    fiche (CA1b) ; un seul appel à Overseerr par ouverture de fiche.
+- Couvert par les tests automatiques seulement : pas de bouton sur un film, une saison, un épisode ni hors ligne (CA2),
+  série complète (CA1b), Overseerr injoignable (CA9), série sans TMDB (CA10), saison « Demandé » dans la liste quand
+  il reste d'autres saisons (CA7), Jellyfin et Jellyseerr (CA12).
+- Mémoire sur 10 fiches : non mesurée (mesure faussée par une lecture vidéo), cible technique non bloquante.
+- Tests manuels proposés à l'utilisateur, pas encore faits :
+  1. dans Overseerr, vérifier que la demande de la saison 6 est bien à son nom ;
+  2. ouvrir un film, puis une saison et un épisode depuis la bibliothèque : aucun bouton « Demander » ;
+  3. ouvrir une série complète : pas de bouton ;
+  4. Overseerr coupé, ouvrir une série partielle : fiche normale, sans bouton ni message ;
+  5. mémoire sur 10 fiches, sans lancer de vidéo.
