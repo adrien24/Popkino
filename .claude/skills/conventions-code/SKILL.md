@@ -83,9 +83,20 @@ flutter build apk --release --split-per-abi --dart-define=ENABLE_UPDATE_CHECK=tr
 adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 
-La signature de release lit `android/key.properties`. Sans ce fichier, l'APK release n'est **pas signé** et ne s'installe
-pas (`INSTALL_PARSE_FAILED_NO_CERTIFICATES`). Pour un APK de test, signe-le ensuite avec la clé de debug :
-`$(ls -d ~/Library/Android/sdk/build-tools/* | tail -1)/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey <apk>`.
+**Signature : toujours la clé définitive.** Les TV de l'utilisateur ont une version publiée, signée avec la clé
+définitive : un APK signé autrement (clé de debug) est refusé par-dessus et obligerait à désinstaller (serveurs
+perdus). La signature de release lit `android/key.properties`, qui doit être un **lien symbolique** vers le fichier
+unique de l'utilisateur :
+
+```bash
+[ -e android/key.properties ] || ln -s ~/popkino-secrets/key.properties android/key.properties
+```
+
+À faire dans chaque nouveau dossier de travail (worktree) avant le premier build. Ne jamais lire, afficher ni copier
+le contenu de ce fichier (il contient le mot de passe). Vérifier l'APK : `apksigner verify --print-certs <apk>` doit
+donner l'empreinte du `README.md` (`9f6f2145…`). **Ne jamais re-signer avec la clé de debug.** Un `adb install -r`
+refusé pour version plus basse (`INSTALL_FAILED_VERSION_DOWNGRADE`) : le numéro de build de `pubspec.yaml` est sous
+celui installé, prévenir l'utilisateur plutôt que désinstaller.
 Fire TV Stick de l'utilisateur (`AFTMA08C15`, Fire OS / Android 11, 192.168.1.173:5555 en adb) : ABI `armeabi-v7a` uniquement.
 **Ne jamais commiter** `key.properties` ni le keystore.
 
