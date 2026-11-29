@@ -1,7 +1,8 @@
 // FORK: demande-saisons-manquantes — the "Request" action of the series detail screen and its row-fitting helper
 //
 // Builds the action only; the upstream hooks (`action_buttons.dart`) call [forkSeasonRequestAction] and
-// [forkWithSeasonRequest]. See `docs/technique/demande-saisons-manquantes/plan.md`.
+// [forkWithSeasonRequest]. The button sits right before the upstream "⋮" action (see [forkDetailMoreActionLabel]).
+// See `docs/technique/demande-saisons-manquantes/plan.md` and `docs/technique/bouton-demande-cloche/plan.md`.
 
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -18,6 +19,9 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/seerr_request_sheet.dart';
 import '../recent_requests/recent_requests_repository.dart';
 import 'season_request_controller.dart';
+
+/// debugLabel of the upstream ⋮ action in action_buttons.dart
+const String forkDetailMoreActionLabel = 'detail_more';
 
 /// Same signature as the local `iconActionButton` of the detail screen's action buttons.
 typedef ForkIconActionButton =
@@ -93,14 +97,15 @@ FocusableAction? forkSeasonRequestAction(
     onPressed: open,
     builder: (context, state) => button(
       state,
-      icon: const AppIcon(Symbols.download_rounded, fill: 1),
+      icon: const AppIcon(Symbols.notifications_rounded, fill: 1),
       onPressed: open,
       tooltip: t.seerr.request,
     ),
   );
 }
 
-/// Appends [fork] to [actions] when the row is the full one and still fits; otherwise leaves [actions] untouched.
+/// Inserts [fork] right before ⋮ ([forkDetailMoreActionLabel]) when the row is the full one and still fits, or appends
+/// it when ⋮ is absent. Otherwise leaves [actions] untouched. Never mutates [actions] (upstream reuses [allActions]).
 List<FocusableAction> forkWithSeasonRequest(
   BuildContext context,
   List<FocusableAction> actions, {
@@ -110,7 +115,16 @@ List<FocusableAction> forkWithSeasonRequest(
   required Object visit,
 }) {
   if (fork == null) return actions;
-  if (identical(actions, allActions) && fits([...actions, fork])) return [...actions, fork];
+  if (identical(actions, allActions) && fits([...actions, fork])) {
+    final result = [...actions];
+    final moreIndex = result.indexWhere((a) => a.debugLabel == forkDetailMoreActionLabel);
+    if (moreIndex < 0) {
+      result.add(fork);
+    } else {
+      result.insert(moreIndex, fork);
+    }
+    return result;
+  }
   context.read<ForkSeasonRequestController?>()?.noteRowFull(visit);
   return actions;
 }

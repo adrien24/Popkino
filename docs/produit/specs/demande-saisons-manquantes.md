@@ -151,3 +151,8 @@ partielle avec le plus de boutons possible (CA1c) ; séries sans TMDB : idée au
   3. ouvrir une série complète : pas de bouton ;
   4. Overseerr coupé, ouvrir une série partielle : fiche normale, sans bouton ni message ;
   5. mémoire sur 10 fiches, sans lancer de vidéo.
+
+## Ajustement ultérieur
+
+- 2026-11-29 : icône (cloche) et place du bouton (juste à gauche de « ⋮ ») modifiées par `bouton-demande-cloche`
+  (docs/produit/specs/bouton-demande-cloche.md), qui remplace CA1 sur ces deux points.
