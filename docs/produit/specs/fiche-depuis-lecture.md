@@ -123,3 +123,30 @@ Décisions du PO (questions de l'architecte app, 2026-11-28) : libellé visible 
 boutons du groupe (CA1) ; bande-annonce lancée depuis une fiche Explorer : bouton qui y ramène (CA5c, « toutes les
 vidéos ») ; bonus lancé ailleurs que depuis sa fiche : pas de bouton, faute de lien fiable vers son titre (CA5c
 restreint, même logique que le clip sans fiche) ; focus sur la carte de l'épisode dans sa saison (CA2 précisé).
+
+## Livraison
+
+- Livré le 2026-11-29 : commit 4c9482874, fusionné sur main (0d1ec2d74) et poussé.
+- Recette sur la Fire TV Stick (2026-11-29) :
+  - R1 : bouton juste avant Réglages, libellé au focus seulement, « Fiche du film » pour un film, D-pad OK (CA1, CA6) ;
+  - R2 : Foundation S1E6, fiche prête en 629 ms (373 ms au 2e essai), saisons affichées, focus sur la carte S1E6 ; pas
+    d'écran noir HDMI observé (CA2) ;
+  - R3 : reprise à ±10 s (quittée à 20:03, reprise à 20:11) (CA3) ;
+  - R4, R5 : un seul Retour vers l'écran de départ, focus sur la même carte, sans relancer ; lancée depuis sa fiche,
+    pas de fiche en double (CA4) ;
+  - R6 : film Green Lantern, fiche en 68 à 134 ms, focus sur Reprendre (CA2b) ;
+  - R7 : épisode d'animé (South Park S29E5, bibliothèque Animés) (CA5) ;
+  - R13 : double OK, lecteur rouvert une seule fois (au 2e essai ; la 1re tentative n'a pas atteint le bouton,
+    sans doute barre de commandes masquée) ;
+  - R15 : 5 cycles Fiche → Reprendre sans croissance de mémoire (414 à 435 Mo), aucun arrêt forcé par le système.
+- Couvert par les tests automatiques seulement : bandes-annonces, bonus et clip sans fiche (CA5c), hors connexion
+  (CA5d), télévision en direct et « Regarder ensemble » (CA5e), Jellyfin (CA7).
+- Limite acceptée : pas de bouton quand le lecteur est le premier écran (lien externe), voir « Hors périmètre ».
+- Tests manuels restants, pas encore faits :
+  1. double OK : afficher les commandes, se placer sur le bouton, deux OK rapides, 3 fois (lecteur rouvert une fois) ;
+  2. un film de la bibliothèque Animés : fiche du film (CA5) ;
+  3. épisode lancé depuis une playlist ou une collection : fiche de la série, puis Retour vers la playlist (CA5b) ;
+  4. bande-annonce lancée depuis une fiche serveur, puis depuis une fiche Explorer : retour à cette fiche (CA5c) ;
+  5. épisode téléchargé lu sans connexion : fiche des Téléchargements, « Reprendre » OK (CA5d) ;
+  6. Bas depuis les commandes : bande Chapitres / File d'attente inchangée (CA1b) ;
+  7. correspondance de fréquence d'image activée : fiche en moins de 3 s hors écran noir de la TV (CA2).
