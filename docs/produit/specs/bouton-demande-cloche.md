@@ -70,6 +70,7 @@ Spec validée par l'utilisateur le 2026-11-29.
 
 ## Livraison
 
+- Livré le 2026-11-29 : commit 52f0bf532, fusionné sur main (6f508743f) et poussé.
 - Recette sur la Fire TV Stick (2026-11-29), série Foundation (partielle), branche `feat/bouton-demande-cloche` :
   CA1, CA2, CA3 et CA5 OK sur la TV et par les tests ; CA4 OK par les tests (Plex et Jellyfin), glissement et
   focus initial sur Lire non observés sur la TV (fiche déjà ouverte). Aucune demande envoyée.
