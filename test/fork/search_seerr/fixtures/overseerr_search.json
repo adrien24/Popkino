@@ -1,0 +1,136 @@
+{
+  "_comment": "Hand-written from the Overseerr (Plex) source code (Search.ts, Media.ts), anonymised; not captured from a real instance.",
+  "page": 1,
+  "totalPages": 1,
+  "totalResults": 7,
+  "results": [
+    {
+      "id": 101,
+      "mediaType": "movie",
+      "title": "Film Disponible",
+      "posterPath": "/p101.jpg",
+      "overview": "x",
+      "releaseDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 1,
+        "tmdbId": 101,
+        "tvdbId": null,
+        "status": 5,
+        "status4k": 1,
+        "ratingKey": "500",
+        "ratingKey4k": null,
+        "plexUrl": "https://app.plex.tv/desktop#!/server/machine-anon-0001/details?key=%2Flibrary%2Fmetadata%2F500",
+        "plexUrl4k": null,
+        "downloadStatus": [],
+        "downloadStatus4k": [],
+        "seasons": []
+      }
+    },
+    {
+      "id": 102,
+      "mediaType": "tv",
+      "name": "Serie Partielle",
+      "posterPath": "/p102.jpg",
+      "overview": "x",
+      "firstAirDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 2,
+        "tmdbId": 102,
+        "tvdbId": 9102,
+        "status": 4,
+        "status4k": 1,
+        "ratingKey": "501",
+        "ratingKey4k": null,
+        "plexUrl": "https://app.plex.tv/desktop#!/server/machine-anon-0001/details?key=%2Flibrary%2Fmetadata%2F501",
+        "plexUrl4k": null,
+        "downloadStatus": [],
+        "downloadStatus4k": [],
+        "seasons": [
+          {
+            "id": 1,
+            "seasonNumber": 1,
+            "status": 5,
+            "status4k": 1
+          },
+          {
+            "id": 2,
+            "seasonNumber": 2,
+            "status": 1,
+            "status4k": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": 103,
+      "mediaType": "tv",
+      "name": "Serie Demandee",
+      "posterPath": "/p103.jpg",
+      "overview": "x",
+      "firstAirDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 3,
+        "tmdbId": 103,
+        "tvdbId": 9103,
+        "status": 3,
+        "status4k": 1,
+        "ratingKey": null,
+        "plexUrl": null,
+        "downloadStatus": [
+          {
+            "externalId": 1,
+            "size": 100,
+            "sizeLeft": 50
+          }
+        ],
+        "downloadStatus4k": [],
+        "seasons": []
+      }
+    },
+    {
+      "id": 104,
+      "mediaType": "movie",
+      "title": "Film Supprime",
+      "posterPath": "/p104.jpg",
+      "overview": "x",
+      "releaseDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 4,
+        "tmdbId": 104,
+        "tvdbId": null,
+        "status": 7,
+        "status4k": 1,
+        "downloadStatus": [],
+        "downloadStatus4k": [],
+        "seasons": []
+      }
+    },
+    {
+      "id": 105,
+      "mediaType": "movie",
+      "title": "Film Inconnu",
+      "posterPath": "/p105.jpg",
+      "overview": "x",
+      "releaseDate": "2020-01-01"
+    },
+    {
+      "id": 900,
+      "mediaType": "person",
+      "name": "Une Personne",
+      "profilePath": "/x.jpg"
+    },
+    {
+      "id": 101,
+      "mediaType": "movie",
+      "title": "Film Disponible",
+      "posterPath": "/p101.jpg",
+      "overview": "x",
+      "releaseDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 1,
+        "tmdbId": 101,
+        "status": 5
+      }
+    }
+  ]
+}

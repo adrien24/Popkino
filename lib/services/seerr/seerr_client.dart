@@ -215,6 +215,12 @@ class SeerrClient {
       await _request('GET', '/request', query: {'take': take, 'skip': 0, 'sort': 'added', 'requestedBy': requestedBy})
           as Map<String, dynamic>;
 
+  // FORK: recherche-seerr — raw /search page (mediaInfo fields the shared models omit) through the authenticated path.
+  Future<(SeerrPage<SeerrMedia>, Map<String, dynamic>)> searchWithJsonForFork(String query) async {
+    final data = await _request('GET', '/search', query: {'query': query, 'page': 1, 'language': _language});
+    return (_parseMediaPage(data, null), data as Map<String, dynamic>);
+  }
+
   // ---------- Sonarr / Radarr options (request sheet advanced pickers) ----------
 
   Future<List<SeerrServiceInstance>> getRadarrServices() => _serviceList('/service/radarr');

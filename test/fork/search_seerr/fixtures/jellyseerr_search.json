@@ -1,0 +1,120 @@
+{
+  "_comment": "Hand-written from the Jellyseerr (Jellyfin) source code (Search.ts, Media.ts), anonymised; not captured from a real instance.",
+  "page": 1,
+  "totalPages": 1,
+  "totalResults": 7,
+  "results": [
+    {
+      "id": 201,
+      "mediaType": "movie",
+      "title": "Film Jelly",
+      "posterPath": "/p201.jpg",
+      "overview": "x",
+      "releaseDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 11,
+        "tmdbId": 201,
+        "status": 5,
+        "status4k": 1,
+        "jellyfinMediaId": "1A2B3C4D-0000-0000-0000-000000000201",
+        "jellyfinMediaId4k": null,
+        "mediaUrl": "http://jelly.example.test:8096/web/index.html#!/details?id=1a2b3c4d000000000000000000000201&serverId=srv-anon",
+        "mediaUrl4k": null,
+        "downloadStatus": [],
+        "downloadStatus4k": [],
+        "seasons": []
+      }
+    },
+    {
+      "id": 202,
+      "mediaType": "tv",
+      "name": "Serie Jelly Partielle",
+      "posterPath": "/p202.jpg",
+      "overview": "x",
+      "firstAirDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 12,
+        "tmdbId": 202,
+        "tvdbId": 9202,
+        "status": 4,
+        "status4k": 1,
+        "jellyfinMediaId": "jf202",
+        "mediaUrl": null,
+        "downloadStatus": [],
+        "downloadStatus4k": [],
+        "seasons": [
+          {
+            "id": 3,
+            "seasonNumber": 1,
+            "status": 5,
+            "status4k": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": 203,
+      "mediaType": "tv",
+      "name": "Serie Jelly Demandee",
+      "posterPath": "/p203.jpg",
+      "overview": "x",
+      "firstAirDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 13,
+        "tmdbId": 203,
+        "status": 3,
+        "status4k": 1,
+        "downloadStatus": [],
+        "downloadStatus4k": [],
+        "seasons": []
+      }
+    },
+    {
+      "id": 204,
+      "mediaType": "movie",
+      "title": "Film Jelly Bloque",
+      "posterPath": "/p204.jpg",
+      "overview": "x",
+      "releaseDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 14,
+        "tmdbId": 204,
+        "status": 6,
+        "status4k": 1,
+        "downloadStatus": [],
+        "downloadStatus4k": [],
+        "seasons": []
+      }
+    },
+    {
+      "id": 205,
+      "mediaType": "movie",
+      "title": "Film Jelly Supprime",
+      "posterPath": "/p205.jpg",
+      "overview": "x",
+      "releaseDate": "2020-01-01",
+      "mediaInfo": {
+        "id": 15,
+        "tmdbId": 205,
+        "status": 7,
+        "status4k": 1,
+        "downloadStatus": [],
+        "downloadStatus4k": [],
+        "seasons": []
+      }
+    },
+    {
+      "id": 206,
+      "mediaType": "movie",
+      "title": "Film Jelly Sans Info",
+      "posterPath": "/p206.jpg",
+      "overview": "x",
+      "releaseDate": "2020-01-01"
+    },
+    {
+      "id": 901,
+      "mediaType": "person",
+      "name": "Une Personne"
+    }
+  ]
+}

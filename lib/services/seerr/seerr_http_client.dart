@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../../fork/search_seerr/seerr_query_encoding.dart'; // FORK: recherche-seerr — strict Overseerr query encoding
 import '../../i18n/strings.g.dart';
 import '../../utils/abortable_http_request.dart';
 import '../../utils/app_logger.dart';
@@ -159,7 +160,9 @@ class SeerrHttpClient {
 
   Uri _uri(String path, Map<String, Object?>? query) {
     final base = Uri.parse('$baseUrl${SeerrConstants.apiPath}$path');
-    final encoded = encodeQueryParameters(query);
+    final encoded = forkStrictSeerrQuery(
+      encodeQueryParameters(query),
+    ); // FORK: recherche-seerr — Seerr rejects raw ! ' ( ) * (OpenAPI reserved chars)
     return encoded.isEmpty ? base : base.replace(query: encoded);
   }
 

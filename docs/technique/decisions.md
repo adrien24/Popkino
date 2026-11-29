@@ -221,3 +221,23 @@ du `Navigator` de profil (`profile_session_screen.dart`, lignes `// FORK:`). On 
 Conséquences : un chemin qui pousse sur un autre `Navigator` (racine) n'est pas observé. La fonctionnalité doit alors
 garder un comportement par défaut sûr (ici, pas de dédoublonnage, pas de bouton pour un clip). Le déplacer vers
 `lib/fork/navigation/` sera à faire quand une deuxième fonctionnalité s'en servira.
+
+## D18 — Une seule règle et un seul dessin de badge Overseerr (2026-11-29)
+Contexte : `recherche-seerr` affiche, après `demandes-recentes-overseerr`, l'état Overseerr d'un titre sur une
+deuxième surface. Deux règles divergeraient en silence (codes Overseerr et Jellyseerr, demandes périmées).
+Décision : toute surface du fork qui montre l'état Overseerr d'un titre passe par `forkRequestBadgeFor` (la règle) et
+`forkRequestBadgeOverlay` (le dessin), dans `lib/fork/recent_requests/recent_request_badge.dart`. Une surface peut
+seulement **restreindre** les badges retenus, comme la ligne du serveur dans la recherche, qui ne garde que
+« Partiel ». Elle n'en invente aucun.
+Conséquences : un changement de règle ou de couleur s'applique partout. Ce fichier sera déplacé vers
+`lib/fork/seerr/` quand une troisième surface s'en servira.
+
+## D19 — Décorer des cartes upstream sur un seul écran (2026-11-29)
+Contexte : `recherche-seerr` doit poser un badge, parfois en retard, sur des lignes `MediaCard` du serveur, sans
+toucher aux autres écrans.
+Décision : l'écran concerné pose un `InheritedWidget` du fork autour de ses cartes. La carte le lit par un crochet
+« null = upstream » (D11) d'une ligne. On ne marque pas les `MediaItem` du serveur (pas de clé `raw`, pas
+d'`Expando`), pour que rien ne suive l'élément vers les fiches, que `updateItem` n'efface rien, et qu'une mise à jour
+tardive ne remplace aucun élément (focus conservé). La clé `raw` reste réservée aux éléments que le fork fabrique
+lui-même, comme ceux de la rangée « Demandes récentes ».
+Conséquences : hors de l'écran qui pose la portée, le crochet ne fait rien et les tests upstream restent inchangés.

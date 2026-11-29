@@ -250,6 +250,9 @@ class ForkRecentRequestsRepository {
     _listLoad.reset();
   }
 
+  // FORK: recherche-seerr — the cached request list (or null), shared with the search screen; no delay or cache change.
+  Future<List<ForkRecentRequest>?> requestsForFork() async => (await _currentList())?.list;
+
   Future<({List<ForkRecentRequest> list, DateTime at})?> _currentList() async {
     final now = clock.now();
     final cached = _list;

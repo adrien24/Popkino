@@ -41,6 +41,7 @@ import 'media_card_list_layout.dart';
 import 'backend_badge.dart';
 import '../fork/recent_requests/recent_request_badge.dart'; // FORK: demandes-recentes-overseerr
 import '../fork/recent_requests/recent_requests_skeleton.dart'; // FORK: demandes-recentes-sans-saut
+import '../fork/search_seerr/seerr_search_badges.dart'; // FORK: recherche-seerr
 import 'optimized_media_image.dart';
 
 const _failedPosterUrlCacheLimit = 512;
@@ -930,6 +931,8 @@ class _MediaCardList extends StatelessWidget {
                       ),
                       if (item is MediaItem && _showsWatchedIndicator(item as MediaItem))
                         WatchedIndicator(item: item as MediaItem),
+                      if (forkSearchRowBadge(context, item) case final Widget forkSearchBadge)
+                        forkSearchBadge, // FORK: recherche-seerr
                     ],
                   ),
                 ),

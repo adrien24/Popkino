@@ -114,6 +114,10 @@ class SeerrCatalogSource implements CatalogSource {
   Future<CatalogItem> catalogItemFromDetailsForFork(SeerrDetails details, MediaKind kind) async =>
       _toDetailCatalogItem(details, kind, await _tmdbImageOrigin());
 
+  // FORK: recherche-seerr — catalog items of a raw /search page, artwork through the same origin rules as the catalog.
+  Future<List<CatalogItem>> catalogItemsForFork(SeerrPage<SeerrMedia> page) async =>
+      _toPage(page, await _tmdbImageOrigin()).items;
+
   /// Seerr requests key on TMDB ids, so any library item carrying one is in
   /// scope; the watchlist action stays hidden regardless
   /// ([supportsWatchlist] is false).

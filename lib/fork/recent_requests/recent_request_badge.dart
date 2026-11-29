@@ -104,11 +104,18 @@ Widget? forkPosterBadge(Object item) {
   final name = item.raw?[kForkRequestBadgeRawKey];
   final badge = name is String ? ForkRequestBadge.values.asNameMap()[name] : null;
   if (badge == null) return null;
+  return forkRequestBadgeOverlay(badge);
+}
+
+/// The badge drawn over a poster. [listRow] anchors it at the bottom left of a list-row poster (the watched check
+/// sits top right), with a tighter padding; the grid keeps its top placement. FORK: recherche-seerr
+Widget forkRequestBadgeOverlay(ForkRequestBadge badge, {bool listRow = false}) {
   return Positioned(
-    key: const Key('fork-request-badge'),
-    top: 6,
-    left: 6,
-    right: 6,
+    key: Key(listRow ? 'fork-search-badge' : 'fork-request-badge'),
+    top: listRow ? null : 6,
+    bottom: listRow ? 6 : null,
+    left: listRow ? 3 : 6,
+    right: listRow ? 3 : 6,
     child: Align(
       alignment: Alignment.centerLeft,
       child: FittedBox(
@@ -117,7 +124,7 @@ Widget? forkPosterBadge(Object item) {
         child: DecoratedBox(
           decoration: BoxDecoration(color: badge.background, borderRadius: BorderRadius.circular(4)),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+            padding: EdgeInsets.symmetric(horizontal: listRow ? 4 : 6, vertical: 3),
             child: Text(
               badge.label,
               maxLines: 1,

@@ -33,6 +33,8 @@ import '../widgets/focusable_media_card.dart';
 import '../widgets/focusable_tab_chip.dart';
 import '../widgets/person_search_row.dart';
 import '../utils/focus_utils.dart';
+import '../fork/search_seerr/seerr_search_badges.dart'; // FORK: recherche-seerr
+import '../fork/search_seerr/seerr_search_session.dart'; // FORK: recherche-seerr
 import 'libraries/state_messages.dart';
 import 'main_screen.dart';
 
@@ -55,6 +57,7 @@ class _SearchScreenState extends State<SearchScreen>
   String? _focusResultsForQuery;
   final _tvTextInputController = TvTextInputController();
   AbortController? _activeSearchAbort;
+  final _forkSeerr = ForkSeerrSearch(); // FORK: recherche-seerr
   ({String query, SearchAggregationResult result})? _pendingSearchOutcome;
 
   /// Filter over the current results: everything, one media kind, or only
@@ -126,6 +129,7 @@ class _SearchScreenState extends State<SearchScreen>
     if (!multiServerProvider.hasConnectedServers) {
       throw const _SearchUnavailableException();
     }
+    _forkSeerr.start(context, query); // FORK: recherche-seerr
 
     // Hidden-library keys must be hydrated before the first query, or a cold
     // start would filter nothing. Read before any await: the profile subtree
@@ -137,7 +141,8 @@ class _SearchScreenState extends State<SearchScreen>
     final abort = AbortController();
     _activeSearchAbort = abort;
     try {
-      final result = await multiServerProvider.aggregationService.searchAcrossServers(
+      var result = await multiServerProvider.aggregationService.searchAcrossServers(
+        // FORK: recherche-seerr
         query,
         hiddenLibraryKeys: hiddenLibraries.hiddenLibraryKeys,
         abort: abort,
@@ -152,6 +157,13 @@ class _SearchScreenState extends State<SearchScreen>
           message: 'Search was cancelled before any server completed',
         );
       }
+      // FORK: recherche-seerr
+      result = await _forkSeerr.merge(
+        query,
+        result,
+        abort: abort,
+        onLate: _forkAppendLateSeerr,
+      ); // FORK: recherche-seerr
       _pendingSearchOutcome = (query: query, result: result);
       return result.hits;
     } finally {
@@ -161,6 +173,7 @@ class _SearchScreenState extends State<SearchScreen>
 
   @override
   void onSearchInvalidated() {
+    _forkSeerr.cancel(); // FORK: recherche-seerr
     _activeSearchAbort?.abort();
     _activeSearchAbort = null;
     _pendingSearchOutcome = null;
@@ -168,6 +181,7 @@ class _SearchScreenState extends State<SearchScreen>
 
   @override
   void onSearchError(Object error) {
+    _forkSeerr.cancel(); // FORK: recherche-seerr
     _focusResultsForQuery = null;
     _pendingSearchOutcome = null;
     _resetFilter();
@@ -179,6 +193,7 @@ class _SearchScreenState extends State<SearchScreen>
 
   @override
   void onSearchCleared() {
+    _forkSeerr.cancel(); // FORK: recherche-seerr
     _focusResultsForQuery = null;
     _pendingSearchOutcome = null;
     _resetFilter();
@@ -322,6 +337,30 @@ class _SearchScreenState extends State<SearchScreen>
       appLogger.d('Search item refresh skipped for ${source.globalKey}', error: e);
     }
   }
+
+  // FORK: recherche-seerr
+  bool _forkAppendLateSeerr(String query, ForkSeerrLate late) {
+    if (!mounted || isSearching || lastSearchFailed) return false;
+    if (query != lastSearchedQuery || searchController.text.trim() != query) return false;
+    final wasEmpty = searchResults.isEmpty;
+    final chipsShown = _showFilterChips;
+    setState(() {
+      searchResults = [...searchResults, ...late.hits];
+      _searchCandidates = [..._searchCandidates, ...late.items];
+      if (wasEmpty || chipsShown) _candidateKinds = _kindsIn(_searchCandidates);
+      final filtered = _filteredResults;
+      final filter = _selectedFilter;
+      if (filtered != null && filter is _KindResults) {
+        _filteredResults = [
+          ...filtered,
+          for (final hit in late.hits)
+            if (hit is MediaSearchHit && hit.item.kind == filter.kind) hit,
+        ];
+      }
+    });
+    return true;
+  }
+  // FORK: recherche-seerr
 
   void _navigateToSidebar() {
     MainScreenFocusScope.focusSidebarOf(context);
@@ -594,7 +633,11 @@ class _SearchScreenState extends State<SearchScreen>
               )
             else ...[
               if (_showFilterChips) _buildFilterChips(),
-              _buildResultsList(context),
+              // FORK: recherche-seerr
+              ForkSearchBadgeScope(
+                state: _forkSeerr.badgesFor(lastSearchedQuery),
+                child: _buildResultsList(context),
+              ), // FORK: recherche-seerr
             ],
           ],
         ),

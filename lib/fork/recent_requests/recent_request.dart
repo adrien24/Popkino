@@ -118,6 +118,40 @@ MediaKind? _kindOf(Object? type) => switch (type) {
 };
 
 ForkRecentRequest _build(Map raw, Map media, int id, int tmdbId, MediaKind kind) {
+  final requestSeasons = <SeerrRequestSeason>[];
+  final rawRequestSeasons = raw['seasons'];
+  if (rawRequestSeasons is List) {
+    for (final s in rawRequestSeasons) {
+      final n = s is Map ? _int(s['seasonNumber']) : null;
+      if (n != null) requestSeasons.add(SeerrRequestSeason(seasonNumber: n));
+    }
+  }
+  return forkRecentRequestFromMedia(
+    media,
+    kind: kind,
+    tmdbId: tmdbId,
+    latestRequestId: id,
+    createdAt: raw['createdAt'] is String ? DateTime.tryParse(raw['createdAt'] as String) : null,
+    myRequests: [
+      SeerrRequest(
+        id: id,
+        status: SeerrRequestStatus.fromCode(_int(raw['status'])),
+        is4k: raw['is4k'] is bool ? raw['is4k'] as bool : null,
+        seasons: requestSeasons.isEmpty ? null : requestSeasons,
+      ),
+    ],
+  );
+}
+
+// FORK: recherche-seerr — builds the media state from a Seerr `Media` JSON object (also used for `/search` results).
+ForkRecentRequest forkRecentRequestFromMedia(
+  Map media, {
+  required MediaKind kind,
+  required int tmdbId,
+  List<SeerrRequest> myRequests = const [],
+  int latestRequestId = 0,
+  DateTime? createdAt,
+}) {
   final mediaJson = media.cast<String, dynamic>();
   final seasons = <SeerrSeasonInfo>[];
   final rawSeasons = media['seasons'];
@@ -134,17 +168,9 @@ ForkRecentRequest _build(Map raw, Map media, int id, int tmdbId, MediaKind kind)
       }
     }
   }
-  final requestSeasons = <SeerrRequestSeason>[];
-  final rawRequestSeasons = raw['seasons'];
-  if (rawRequestSeasons is List) {
-    for (final s in rawRequestSeasons) {
-      final n = s is Map ? _int(s['seasonNumber']) : null;
-      if (n != null) requestSeasons.add(SeerrRequestSeason(seasonNumber: n));
-    }
-  }
   return ForkRecentRequest(
-    latestRequestId: id,
-    createdAt: raw['createdAt'] is String ? DateTime.tryParse(raw['createdAt'] as String) : null,
+    latestRequestId: latestRequestId,
+    createdAt: createdAt,
     kind: kind,
     tmdbId: tmdbId,
     tvdbId: _int(media['tvdbId']),
@@ -153,14 +179,7 @@ ForkRecentRequest _build(Map raw, Map media, int id, int tmdbId, MediaKind kind)
     downloading: _nonEmptyList(media['downloadStatus']),
     downloading4k: _nonEmptyList(media['downloadStatus4k']),
     seasons: seasons,
-    myRequests: [
-      SeerrRequest(
-        id: id,
-        status: SeerrRequestStatus.fromCode(_int(raw['status'])),
-        is4k: raw['is4k'] is bool ? raw['is4k'] as bool : null,
-        seasons: requestSeasons.isEmpty ? null : requestSeasons,
-      ),
-    ],
+    myRequests: myRequests,
     link: parseServerLink(mediaJson),
     link4k: parseServerLink(mediaJson, is4k: true),
   );
