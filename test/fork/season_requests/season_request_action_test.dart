@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/focusable_action_bar.dart';
 import 'package:plezy/fork/recent_requests/recent_requests_repository.dart';
 import 'package:plezy/fork/season_requests/season_request_action.dart';
@@ -18,6 +19,7 @@ import 'package:plezy/providers/catalog_sources_provider.dart';
 import 'package:plezy/services/catalog/seerr_catalog_source.dart';
 import 'package:plezy/services/seerr/seerr_client.dart';
 import 'package:plezy/services/seerr/seerr_constants.dart';
+import 'package:plezy/widgets/app_icon.dart';
 import 'package:plezy/utils/external_ids.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:provider/provider.dart';
@@ -214,6 +216,11 @@ void main() {
     final play = tester.getCenter(find.byIcon(Icons.play_arrow));
     final request = tester.getCenter(find.byTooltip(t.seerr.request));
     expect(play.dx, lessThan(request.dx));
+    final icon = tester.widget<AppIcon>(
+      find.descendant(of: find.byTooltip(t.seerr.request), matching: find.byType(AppIcon)),
+    );
+    expect(icon.icon, Symbols.notifications_rounded);
+    expect(find.byIcon(Symbols.download_rounded), findsNothing);
   });
 
   testWidgets('OK opens the sheet; Back closes it without POST, refocuses the button and invalidates the list', (
@@ -317,10 +324,19 @@ void main() {
       return result;
     }
 
-    testWidgets('appends when the full row fits', (tester) async {
+    testWidgets('inserts before ⋮ when the full row fits', (tester) async {
+      final more = FocusableAction(debugLabel: forkDetailMoreActionLabel, onPressed: () {});
+      final all = [a, b, more];
+      final r = await run(tester, actions: all, all: all, forkAction: fork, fits: (_) => true);
+      expect(r, [a, b, fork, more]);
+      expect(all, [a, b, more]);
+    });
+
+    testWidgets('no ⋮: appended at the end', (tester) async {
       final all = [a, b];
       final r = await run(tester, actions: all, all: all, forkAction: fork, fits: (_) => true);
       expect(r, [a, b, fork]);
+      expect(all, [a, b]);
     });
 
     testWidgets('no fork action: unchanged', (tester) async {

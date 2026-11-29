@@ -1,6 +1,6 @@
 # Backlog
 
-Dernière mise à jour : 2026-11-28
+Dernière mise à jour : 2026-11-29
 
 | # | Slug | Besoin (une phrase) | Priorité | Statut |
 |---|------|---------------------|----------|--------|
@@ -13,6 +13,7 @@ Dernière mise à jour : 2026-11-28
 | 17 | demandes-recentes-overseerr | Voir dans chaque bibliothèque (Séries, Films, Animés), sous « Continuer à regarder », ses dernières demandes Overseerr et ouvrir le titre du serveur s'il est arrivé, sinon sa fiche Explorer | Should | livré |
 | 18 | demandes-recentes-sans-saut | Ne plus voir les rangées d'une bibliothèque sauter vers le bas quand « Demandes récentes » apparaît (~1 s après l'ouverture), en réservant sa place et/ou en montrant aussitôt les dernières demandes connues | Should | livré |
 | 20 | demande-saisons-manquantes | Depuis la fiche d'une série du serveur qui n'est pas complète, choisir et demander à Overseerr les saisons manquantes, sans passer par Explorer ni par le site d'Overseerr | Should | livré |
+| 23 | bouton-demande-cloche | Sur la fiche d'une série partielle, reconnaître le bouton « Demander » à sa cloche (au lieu d'une flèche de téléchargement) et le trouver juste à gauche du menu « ⋮ » | Should | spec validée |
 | 22 | fiche-depuis-lecture | Pendant un épisode, aller en une pression du lecteur vers la fiche de la série (saisons, épisodes) ou du film, puis reprendre la vidéo | Should | livré |
 | 21 | series-sans-tmdb | Proposer aussi « Demander » (et la rangée « Demandes récentes ») pour les séries d'anciennes bibliothèques Plex qui n'ont pas d'identifiant TMDB (agent TheTVDB), en retrouvant la série côté Overseerr | Could | idée |
 | 19 | test-maj-instable | Anomalie technique : le test automatique « download shows progress, Cancel closes and leaves no file » de la mise à jour échoue parfois dans la suite complète quand la machine est chargée (passe seul) ; à fiabiliser, sans effet visible sur la TV | Could | idée |
@@ -28,6 +29,7 @@ Dernière mise à jour : 2026-11-28
 | 12 | titres-autres-langues | Reconnaître dans le nom des pistes de sous-titres d'autres langues que le français et l'anglais (suite de `sous-titres-mal-etiquetes`) | Could | idée |
 
 Notes :
+- `bouton-demande-cloche` (2026-11-29) : demandé par l'utilisateur (« j'aimerais qu'on mette à la place une cloche et je voudrais aussi que le bouton se trouve à gauche du menu avec 3 point vertical »). Ajustement de `demande-saisons-manquantes` (n° 20). Glissement de « ⋮ » à l'arrivée du bouton (~0,4 s) accepté par l'utilisateur ; spec validée le 2026-11-29.
 - Pré-versions (2026-11-28) : `bouton-mise-a-jour`, `motifs-marqueurs-par-defaut`, `demandes-recentes-overseerr` et `demandes-recentes-sans-saut` publiées dans la pré-version 0.3.5 (1re signée avec la clé définitive) ; `demande-saisons-manquantes` publiée dans la pré-version 0.3.6 ; `fiche-depuis-lecture` publiée dans la pré-version 0.3.7.
 - `demandes-recentes-overseerr` (2026-11-28) : livré (commit 8c5e6b59f, fusion 9be4b101c). Recette sur la Fire TV Stick ; points non vérifiés sur la TV listés dans la section « Livraison » de la spec.
 - `demandes-recentes-sans-saut` (2026-11-28) : livré (commit a4cc805f4, fusion 96011bf15). Recette sur la Fire TV Stick ; +1,3 Mo de mémoire accepté ; tests manuels proposés à l'utilisateur, pas encore faits (voir « Livraison » dans la spec).

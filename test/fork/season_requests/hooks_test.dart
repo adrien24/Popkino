@@ -3,6 +3,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plezy/fork/season_requests/season_request_action.dart';
 
 const _marker = 'FORK: demande-saisons-manquantes';
 
@@ -50,6 +51,12 @@ void main() {
         _expectMarked(lines, i);
       }
     }
+  });
+
+  test('action_buttons.dart still labels ⋮ as forkDetailMoreActionLabel', () {
+    final source = _lines('lib/screens/media_detail/action_buttons.dart').join('\n');
+    // Guard: if upstream renames the label, the bell would silently fall back to the end of the row.
+    expect("debugLabel: '$forkDetailMoreActionLabel'".allMatches(source), hasLength(1));
   });
 
   test('main.dart carries the import and the controller provider, outside any distribution condition (D7)', () {
