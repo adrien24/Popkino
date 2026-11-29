@@ -78,9 +78,34 @@ l'échec révèle un défaut du plan, passe par l'architecte pilote.
 
 **Porte** : tout est vert.
 
-## Étape 5 — Recette (agent `po` puis utilisateur)
+## Étape 5 — Recette (agent `po`, recette TV scriptée, puis utilisateur)
 
-1. Renvoie au `po` (SendMessage, même agent qu'à l'étape 1) : le diff (`git diff --stat` et le chemin des fichiers)
-   et le résultat des tests. Il vérifie chaque critère d'acceptation et liste ce qui doit être testé à la main.
-2. Donne à l'utilisateur la commande pour construire l'APK et la liste de tests manuels du `po` sur la TV.
-3. Sur son accord : commit sur `feat/<slug>`, puis le `po` passe l'élément du backlog à `livré`.
+La recette TV est l'étape la plus chère en tokens (captures d'écran, historique qui grossit à chaque appui). Elle se
+fait **par scripts et par journal**, pas en pilotant la TV appui par appui en regardant l'écran.
+
+1. **Tri des critères** — renvoie au `po` (SendMessage, même agent qu'à l'étape 1) le diff (`git diff --stat` et le
+   chemin des fichiers) et le résultat des tests. Il classe chaque critère d'acceptation :
+   - **couvert par les tests automatiques** (il cite le test) : pas de TV ;
+   - **TV nécessaire** : seulement ce que les tests ne voient pas (focus réel au D-pad, temps de réponse, mémoire,
+     rendu visuel, intégration serveur réelle). Pour chacun, il écrit un scénario court : touches, puis **résultat
+     attendu observable dans le journal** (marqueur, valeur, seuil) ; il précise « visuel » seulement si le journal
+     ne peut pas le montrer (couleur, placement).
+2. **Marqueurs de journal** — si un critère TV n'a pas de marqueur exploitable, le plan doit en prévoir un
+   (`appLogger` avec un préfixe du slug, ex. `[fiche-depuis-lecture] ready 373ms`). S'il manque, une petite tâche
+   `codeur` l'ajoute avant la recette, plutôt que de le vérifier à l'œil.
+3. **Recette TV** — lance un agent **neuf** (Agent `codeur`, `model: "haiku"`, `effort: "low"`) dédié à cette seule
+   recette ; ne le réutilise jamais pour une autre fonctionnalité. Consignes à lui donner :
+   - construire et installer l'APK (skill `conventions-code`), puis écrire un script par scénario dans le scratchpad :
+     suite d'`adb shell input keyevent` (une seule commande `adb shell` par série de touches, avec les pauses), puis
+     `adb logcat -d` filtré (`grep` sur le préfixe du slug) et comparaison au résultat attendu ;
+   - n'afficher que le verdict : `R<n> OK|ÉCHEC` et les valeurs mesurées, jamais le journal complet ;
+   - **capture d'écran seulement** pour un critère marqué « visuel » ou après un `ÉCHEC`, réduite avant lecture
+     (`adb exec-out screencap -p > s.png && sips -Z 640 s.png`) ; au plus 2 captures par scénario ;
+   - un `ÉCHEC` est rejoué une fois (en réaffichant d'abord les commandes du lecteur si besoin) avant d'être signalé ;
+   - rendre un tableau court : scénario, verdict, valeurs, remarque d'une ligne.
+   Si un échec demande une analyse (cause inconnue, comportement inattendu), relance l'analyse de ce seul scénario avec
+   `model: "sonnet"`, pas toute la recette.
+4. **Verdict** — renvoie le tableau au `po` : il conclut critère par critère et liste les tests manuels restants pour
+   l'utilisateur (ce que ni les tests ni les scripts n'ont pu couvrir).
+5. Donne à l'utilisateur le verdict, la liste de tests manuels du `po` sur la TV et ce qui est installé sur la TV.
+6. Sur son accord : commit sur `feat/<slug>`, puis le `po` passe l'élément du backlog à `livré` (et Plane à jour).
