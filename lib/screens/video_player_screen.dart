@@ -77,6 +77,7 @@ import '../services/sleep_timer_service.dart';
 import '../services/subtitle_preference.dart';
 import '../fork/preferred_languages.dart'; // FORK: langues-preferees — launch audio intent
 import '../fork/track_choice_memory.dart'; // FORK: langues-preferees — manual pick flag
+import '../fork/player_details/player_details_binding.dart'; // FORK: fiche-depuis-lecture
 import '../services/track_manager.dart';
 import '../services/track_selection_service.dart';
 import '../services/ambient_lighting_service.dart';

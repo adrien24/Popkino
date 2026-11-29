@@ -6187,6 +6187,7 @@ class Translations$fork$en {
 	late final Translations$fork$about$en about = Translations$fork$about$en.internal(_root);
 	late final Translations$fork$update$en update = Translations$fork$update$en.internal(_root);
 	late final Translations$fork$recentRequests$en recentRequests = Translations$fork$recentRequests$en.internal(_root);
+	late final Translations$fork$playerDetails$en playerDetails = Translations$fork$playerDetails$en.internal(_root);
 }
 
 // Path: appIcon.names
@@ -8223,6 +8224,21 @@ class Translations$fork$recentRequests$en {
 	String get title => 'Recent requests';
 
 	late final Translations$fork$recentRequests$badge$en badge = Translations$fork$recentRequests$badge$en.internal(_root);
+}
+
+// Path: fork.playerDetails
+class Translations$fork$playerDetails$en {
+	Translations$fork$playerDetails$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Series details'
+	String get show => 'Series details';
+
+	/// en: 'Movie details'
+	String get movie => 'Movie details';
 }
 
 // Path: fork.recentRequests.badge
@@ -10639,6 +10655,8 @@ extension on Translations {
 			'fork.recentRequests.badge.declined' => 'Declined',
 			'fork.recentRequests.badge.deleted' => 'Deleted',
 			'fork.recentRequests.badge.blocked' => 'Blocked',
+			'fork.playerDetails.show' => 'Series details',
+			'fork.playerDetails.movie' => 'Movie details',
 			_ => null,
 		};
 	}

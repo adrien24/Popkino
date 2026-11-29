@@ -106,6 +106,7 @@ import '../providers/account_preferences_controller.dart';
 import '../services/playback_track_preview.dart';
 import '../utils/error_message_utils.dart';
 import '../fork/season_requests/season_request_action.dart'; // FORK: demande-saisons-manquantes
+import '../fork/player_details/route_history.dart'; // FORK: fiche-depuis-lecture
 
 part 'media_detail/action_buttons.dart';
 part 'media_detail/playback_tracks_status.dart';
@@ -331,6 +332,7 @@ PageRoute<bool> mediaDetailRoute({
     // content). The detail screen paints a full-screen opaque background
     // immediately, and the video player route is itself opaque and never
     // sits below a detail route, so nothing can leak through.
+    // FORK: fiche-depuis-lecture — except ≤ 1.5 s while a stopped player retires under it
     opaque: true,
     pageBuilder: (_, _, _) => page,
     transitionsBuilder: (_, animation, _, child) {
@@ -966,6 +968,15 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     super.didChangeDependencies();
     final routeObserver = ProfileNavigationScope.of(context).routeObserver;
     final route = ModalRoute.of(context);
+    forkTagDetailRoute(
+      route,
+      ForkDetailTag(
+        key: widget.metadata.globalKey,
+        kind: widget.metadata.kind,
+        isOffline: widget.isOffline,
+        isCatalog: false,
+      ),
+    ); // FORK: fiche-depuis-lecture
     _trackTvDetailRouteSettled(route);
     if (route is! PageRoute<dynamic>) return;
     if (route == _route && routeObserver == _routeObserver) return;
