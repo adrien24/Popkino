@@ -18,7 +18,7 @@ Dernière mise à jour : 2026-11-29
 | 23 | bouton-demande-cloche | Sur la fiche d'une série partielle, reconnaître le bouton « Demander » à sa cloche (au lieu d'une flèche de téléchargement) et le trouver juste à gauche du menu « ⋮ » | Should | livré |
 | 22 | fiche-depuis-lecture | Pendant un épisode, aller en une pression du lecteur vers la fiche de la série (saisons, épisodes) ou du film, puis reprendre la vidéo | Should | livré |
 | 24 | recherche-seerr | Dans l'écran Recherche, voir en une seule liste triée par ressemblance les titres du serveur et ceux d'Overseerr, chacun avec son badge (Disponible, Partiel, Demandé…), sans repasser par Explorer | Should | livré |
-| 27 | cloche-demander-explorer | Reconnaître « Demander » partout à la même cloche, y compris sur la fiche Explorer qui montre aujourd'hui la flèche de « Télécharger » | Should | idée |
+| 27 | cloche-demander-explorer | Reconnaître « Demander » à la même cloche sur la fiche Explorer, qui montre aujourd'hui la flèche de « Télécharger » (la fenêtre de demande garde sa flèche) | Should | en recette |
 | 28 | recherche-grille | Voir les résultats de la Recherche en grille d'affiches compacte comme les bibliothèques (~10 titres visibles au lieu de 2,5) par défaut, un réglage dans Paramètres ramenant la liste détaillée | Should | idée |
 | 29 | nom-bouton-au-focus | Comprendre chaque bouton à icône seule (fiche, lecteur, barre du haut, bibliothèques) grâce à son nom affiché dessous quand il a le focus | Should | idée |
 | 30 | francais-complet | Ne plus voir de phrases en anglais dans l'app en français (27 phrases, ex. « Show link », « Shuffle library », « Select version ») | Should | idée |

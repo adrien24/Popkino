@@ -46,6 +46,7 @@ import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/seerr/seerr_client.dart';
 import 'package:plezy/services/seerr/seerr_constants.dart';
 import 'package:plezy/services/settings_service.dart';
+import 'package:plezy/widgets/app_icon.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/media_server_http_client.dart';
@@ -338,6 +339,33 @@ void main() {
     expect(_focusedTitle(), 'Film Inconnu');
     expect(env.seerr.posts, 0);
   });
+
+  testWidgets(
+    'cloche-demander-explorer CA1: the Explore detail Request button shows the bell, not the download arrow',
+    (tester) async {
+      final env = await _pump(
+        tester,
+        items: [_srv('900', 'Film Zeta')],
+        seerrBody: _page([_movie(405, 'Film Inconnu')]),
+      );
+      await _search(tester, env, 'film');
+      await _focusTitle(tester, 'Film Inconnu');
+      await tester.sendKeyEvent(LogicalKeyboardKey.select);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CatalogItemDetailScreen), findsOneWidget);
+      final request = find.byTooltip(t.seerr.request);
+      expect(request, findsOneWidget);
+      final icon = tester.widget<AppIcon>(find.descendant(of: request, matching: find.byType(AppIcon)));
+      expect(icon.icon, Symbols.notifications_rounded);
+      expect(icon.fill, 1);
+      expect(
+        find.descendant(of: find.byType(CatalogItemDetailScreen), matching: find.byIcon(Symbols.download_rounded)),
+        findsNothing,
+      );
+      expect(env.seerr.posts, 0);
+    },
+  );
 
   testWidgets('CA17: after a request, the next search shows the new badge (Requested, then Pending)', (tester) async {
     final env = await _pump(

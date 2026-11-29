@@ -1530,7 +1530,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                                   when tmdbId != null)
                                                 FocusableAction(
                                                   debugLabel: 'catalog_request',
-                                                  icon: Symbols.download_rounded,
+                                                  icon: Symbols.notifications_rounded, // FORK: cloche-demander-explorer
                                                   tooltip: t.seerr.request,
                                                   onPressed: () => unawaited(
                                                     showSeerrRequestSheet(
