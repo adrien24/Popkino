@@ -1,7 +1,7 @@
 name: plezy
 description: "A beautiful Plex and Jellyfin client for Flutter"
 publish_to: "none"
-version: 0.3.7+13 # FORK: Popkino has its own version line
+version: 0.3.8+14 # FORK: Popkino has its own version line
 
 environment:
   # Dart floor stays 3.12: freezed 3.x emits `final` constructor parameters,
