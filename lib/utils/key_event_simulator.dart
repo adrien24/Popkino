@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../focus/dpad_navigator.dart';
+import '../fork/menu_tracks/key_interceptor.dart'; // FORK: touche-menu-sous-titres
 import 'text_input_diagnostics.dart';
 
 String _describeSimulatedKey(KeyEvent event) {
@@ -230,6 +231,7 @@ class KeyEventSimulatorController {
     // The HardwareKeyboard phase this dispatch bypasses: suppressors end an
     // armed press on its release there.
     observeSimulatedKeyEvent(event);
+    if (ForkKeyInterceptor.handleSimulated(event)) return; // FORK: touche-menu-sous-titres
     FocusNode? node = focusNode;
     while (node != null) {
       if (node.onKeyEvent != null) {

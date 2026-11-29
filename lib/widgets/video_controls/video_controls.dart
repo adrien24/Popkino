@@ -29,6 +29,7 @@ import '../../mixins/listenable_bindings_mixin.dart';
 import '../../mixins/mounted_set_state_mixin.dart';
 import '../../mpv/mpv.dart';
 import '../overlay_sheet.dart';
+import '../../fork/menu_tracks/menu_track_sheet.dart'; // FORK: touche-menu-sous-titres
 import '../../focus/dpad_navigator.dart';
 import '../../focus/focus_navigation_intent.dart';
 import '../../focus/transport_keys.dart';
@@ -1018,6 +1019,24 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     final globalKeyHandler = _handleGlobalKeyEvent;
     HardwareKeyboard.instance.addHandler(globalKeyHandler);
     ownDisposer(() => HardwareKeyboard.instance.removeHandler(globalKeyHandler));
+    // FORK: touche-menu-sous-titres — Menu opens the audio & subtitles sheet
+    ownDisposer(
+      ForkMenuTrackSheet.attach(
+        ForkMenuTrackSheetHost(
+          context: () => context,
+          isActive: () => mounted && ModalRoute.of(context)?.isCurrent == true,
+          player: () => widget.player,
+          trackControlsState: () =>
+              _buildTrackControlsState(playbackState: context.read<PlaybackStateProvider>(), onToggleAlwaysOnTop: null),
+          controlsVisible: () => _showControls,
+          contentStripVisible: () => widget.chromeController.contentStripVisible,
+          promptOpen: () => widget.playbackPromptOpen || widget.playNextFocusNode != null,
+          onSheetOpened: () => widget.chromeController.cancelAutoHide(),
+          onSheetClosed: _startHideTimer,
+          claimSurfaceFocus: _claimPlayerSurfaceFocus,
+        ),
+      ),
+    ); // FORK: touche-menu-sous-titres
     // Listen for first frame to start auto-hide timer. The gate outlives this
     // state — the screen's failure view unmounts the controls and Retry flips
     // the gate again — so the binding must really come off in dispose; these

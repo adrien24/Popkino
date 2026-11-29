@@ -6,7 +6,7 @@ Dernière mise à jour : 2026-11-29
 |---|------|---------------------|----------|--------|
 | 1 | nouvelle-identite | Renommer l'app en Popkino (logo provisoire violet), retirer les services Plezy (Trakt, Simkl et MDBList reportés à `services-suivi`), sur toutes les plateformes publiées sur GitHub | Must | en recette |
 | 7 | langues-preferees | Lancer chaque vidéo dans la langue audio et de sous-titres préférées du compte (anglais sous-titré français), même si le serveur se souvient d'une autre piste | Must | livré |
-| 25 | touche-menu-sous-titres | Pendant la lecture, ouvrir « Audio et sous-titres » d'un appui sur la touche Menu (≡) de la télécommande, au lieu de ~8 appuis pour trouver l'icône | Must | idée |
+| 25 | touche-menu-sous-titres | Pendant la lecture, ouvrir « Audio et sous-titres » d'un appui sur la touche Menu (≡) de la télécommande, au lieu de ~8 appuis pour trouver l'icône | Must | en recette |
 | 26 | sous-titres-sous-bandeau | Ne plus voir les sous-titres passer sous la barre de progression et « Se termine à… » quand le bandeau du lecteur est affiché (pause) | Must | idée |
 | 13 | bouton-mise-a-jour | Installer une nouvelle version publiée sur GitHub depuis l'accueil, à la télécommande, sans ordinateur ni navigateur (version GitHub seulement, jamais dans les versions store) | Should | livré |
 | 14 | motifs-marqueurs-par-defaut | Passer le récapitulatif en début d'épisode (« Previously on… ») d'une pression sur OK, et reconnaître sans réglage les chapitres d'intro et de générique nommés en anglais ou en français | Should | livré |
@@ -29,6 +29,7 @@ Dernière mise à jour : 2026-11-29
 | 35 | onglets-bibliotheque-haut | Depuis les onglets d'une bibliothèque (Recommandé, Parcourir…), Haut ne part plus vers les icônes du coin (crayon, aléatoire) | Could | idée |
 | 36 | titres-cartes-coupes | Lire le titre complet d'une affiche dont le nom est coupé (« Menteurs Parfa… ») quand elle a le focus (à vérifier : peut-être déjà dans le bandeau du haut) | Could | idée |
 | 37 | rappel-touche-menu | Savoir que la touche Menu (≡) ouvre les actions d'un titre (marquer vu, retirer de « Continuer à regarder »), par un petit rappel à l'écran ou dans l'aide | Could | idée |
+| 41 | sous-titres-sans-touche-menu | Sur une télécommande sans touche Menu (Google TV, Chromecast, beaucoup d'Android TV), ouvrir « Audio et sous-titres » pendant la lecture aussi vite qu'avec Menu, au lieu de chercher l'icône dans le bandeau (à confirmer : l'icône suffit peut-être) | Could | idée |
 | 38 | reglages-textes-tv | Lire dans Paramètres des descriptions adaptées à la TV (« Général » parle de « fenêtre ») | Could | idée |
 | 39 | badge-supprime-ambigu | À relire par l'utilisateur : le badge rouge « Supprimé » des « Demandes récentes » laisse-t-il croire que l'app a supprimé quelque chose ? | Could | idée |
 | 40 | audit-ux-cible | 2e audit d'ergonomie ciblé : première installation (connexion Plex/Jellyfin et Overseerr, sur un appareil vierge), profils, réglages, tri et filtres des bibliothèques | Should | idée |

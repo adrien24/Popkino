@@ -241,3 +241,16 @@ d'`Expando`), pour que rien ne suive l'élément vers les fiches, que `updateIte
 tardive ne remplace aucun élément (focus conservé). La clé `raw` reste réservée aux éléments que le fork fabrique
 lui-même, comme ceux de la rangée « Demandes récentes ».
 Conséquences : hors de l'écran qui pose la portée, le crochet ne fait rien et les tests upstream restent inchangés.
+
+## D20 — Intercepter une touche avant l'arbre de focus (2026-11-29)
+Contexte : `touche-menu-sous-titres` doit prendre la touche Menu dans le lecteur alors que tout widget focalisé
+(`FocusableWrapper`, `FocusableListTile`) la consomme. Un gestionnaire `HardwareKeyboard` ne bloque pas l'arbre de
+focus, et les touches simulées (télécommande compagnon, manette) ne passent pas par lui.
+Décision : le fork a **un seul** intercepteur, `ForkKeyInterceptor` (`lib/fork/menu_tracks/key_interceptor.dart`).
+Il enveloppe une fois `keyEventManager.keyMessageHandler` (touches natives), et `_dispatchKeyEvent` du simulateur
+l'appelle par une ligne `// FORK:` (touches simulées). Il ne prend une touche que si une fonctionnalité attachée la
+réclame ; sinon il rend la main sans rien changer. Une nouvelle fonctionnalité qui doit prendre une touche
+s'enregistre auprès de lui, elle n'ajoute pas une seconde enveloppe. Il sera déplacé vers `lib/fork/input/` quand
+une deuxième fonctionnalité s'en servira.
+Conséquences : les gestionnaires `HardwareKeyboard` (mode clavier, manette) voient toujours la touche ; l'arbre de
+focus ne la voit plus quand le fork la prend, **appui, répétitions et relâchement compris**.
