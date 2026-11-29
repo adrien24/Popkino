@@ -16,6 +16,7 @@ tiens l'utilisateur informé en quelques lignes.
 | `architecte-app` | Architecture Dart/Flutter : état, UI TV, données, API Plex/Jellyfin. | opus / high |
 | `architecte-plateforme` | Android/Android TV, Gradle, build, CI, mises à jour, règles Play Store. | opus / high |
 | `codeur` | Implémente une tâche du plan technique, rien de plus. | sonnet / medium (ajusté par tâche) |
+| `ergonome` | Liste les cas utilisateur, déroule les parcours (code puis TV) et propose des améliorations de design et d'ergonomie (skill `design-tv`). Ses audits passent par le `po`. | opus / medium |
 | `Explore` (intégré) | Recherches rapides dans le code quand tu as juste besoin d'une réponse. | — |
 
 Pour une fonctionnalité, suis le skill **`nouvelle-fonctionnalite`** : il fixe les étapes, les validations par
