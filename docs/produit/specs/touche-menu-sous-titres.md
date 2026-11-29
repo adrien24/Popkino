@@ -121,8 +121,11 @@ l'esprit de la spec validée) : CA6b (sous-page de recherche) et réservé aux T
 
 ## Livraison
 
-- Codée (T1 à T3) sur la branche `feat/touche-menu-sous-titres`, suite complète des tests verte (9319 tests). Pas
-  encore commitée ni fusionnée.
+- Livrée le 2026-11-29 : commit 0774a4575, sur main en avance rapide et poussé. Codée en T1 à T3, suite complète
+  des tests verte (9319 tests).
+- Restent à faire à la main par l'utilisateur sur la TV (5 tests, voir la décision ci-dessous) : focus rendu au bouton
+  du bandeau (CA5), choix effectif d'une piste (CA4), Jellyfin et hors connexion (CA9), invites (CA8), clavier à
+  l'écran (CA6b). Un défaut trouvé lors de ces tests sera ouvert comme anomalie au backlog.
 - Recette automatique sur la Fire TV Stick (2026-11-29, film Green Lantern) :
   - R1 : panneau ouvert en 61 ms depuis la vidéo sans bandeau, focus sur le sous-titre en cours après 99 ms,
     télécommande Fire TV (CA1, CA3, CA14 pour la touche Menu de la télécommande) : OK ;

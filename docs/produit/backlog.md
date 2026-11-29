@@ -6,7 +6,7 @@ Dernière mise à jour : 2026-11-29
 |---|------|---------------------|----------|--------|
 | 1 | nouvelle-identite | Renommer l'app en Popkino (logo provisoire violet), retirer les services Plezy (Trakt, Simkl et MDBList reportés à `services-suivi`), sur toutes les plateformes publiées sur GitHub | Must | en recette |
 | 7 | langues-preferees | Lancer chaque vidéo dans la langue audio et de sous-titres préférées du compte (anglais sous-titré français), même si le serveur se souvient d'une autre piste | Must | livré |
-| 25 | touche-menu-sous-titres | Pendant la lecture, ouvrir « Audio et sous-titres » d'un appui sur la touche Menu (≡) de la télécommande, au lieu de ~8 appuis pour trouver l'icône | Must | en recette |
+| 25 | touche-menu-sous-titres | Pendant la lecture, ouvrir « Audio et sous-titres » d'un appui sur la touche Menu (≡) de la télécommande, au lieu de ~8 appuis pour trouver l'icône | Must | livré |
 | 26 | sous-titres-sous-bandeau | Ne plus voir les sous-titres passer sous la barre de progression et « Se termine à… » quand le bandeau du lecteur est affiché (pause) | Must | idée |
 | 13 | bouton-mise-a-jour | Installer une nouvelle version publiée sur GitHub depuis l'accueil, à la télécommande, sans ordinateur ni navigateur (version GitHub seulement, jamais dans les versions store) | Should | livré |
 | 14 | motifs-marqueurs-par-defaut | Passer le récapitulatif en début d'épisode (« Previously on… ») d'une pression sur OK, et reconnaître sans réglage les chapitres d'intro et de générique nommés en anglais ou en français | Should | livré |
