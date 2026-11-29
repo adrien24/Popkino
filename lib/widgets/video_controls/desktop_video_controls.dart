@@ -218,8 +218,11 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     _timelineFocusNode = FocusNode(debugLabel: 'Timeline');
     _volumeFocusNode = FocusNode(debugLabel: 'Volume');
 
-    // Create focus nodes for track controls (up to 8 buttons)
-    _trackControlFocusNodes = List.generate(8, (i) => FocusNode(debugLabel: 'TrackControl$i'));
+    // Create focus nodes for track controls (up to 9 buttons: one more than upstream, for the fork's detail button)
+    _trackControlFocusNodes = List.generate(
+      9, // FORK: fiche-depuis-lecture
+      (i) => FocusNode(debugLabel: 'TrackControl$i'),
+    );
 
     _buttonFocusNodes = [
       _prevItemFocusNode,

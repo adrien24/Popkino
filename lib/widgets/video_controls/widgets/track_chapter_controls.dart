@@ -3,6 +3,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 
 import '../../../focus/dpad_navigator.dart';
+import '../../../fork/player_details/player_details_button.dart'; // FORK: fiche-depuis-lecture
 import '../../../mpv/mpv.dart';
 import '../../../media/media_source_info.dart';
 import '../../../services/sleep_timer_service.dart';
@@ -143,6 +144,26 @@ class TrackChapterControls extends StatelessWidget {
         final buttons = <Widget>[];
         int buttonIndex = 0;
 
+        // FORK: fiche-depuis-lecture — detail-page button, leftmost of the group
+        final forkDetails = forkPlayerDetailsEntryFor(context, player); // FORK: fiche-depuis-lecture
+        if (forkDetails != null) {
+          // FORK: fiche-depuis-lecture
+          final forkIndex = buttonIndex; // FORK: fiche-depuis-lecture
+          buttons.add(
+            // FORK: fiche-depuis-lecture
+            ForkPlayerDetailsButton(
+              entry: forkDetails,
+              focusNode: focusNodes != null && focusNodes!.length > forkIndex ? focusNodes![forkIndex] : null,
+              onKeyEvent: focusNodes != null
+                  ? (node, event) => _handleButtonKeyEvent(node, event, forkIndex, buttons.length)
+                  : null,
+              onFocusChange: onFocusChange,
+            ),
+          );
+          buttonIndex++; // FORK: fiche-depuis-lecture
+        } // FORK: fiche-depuis-lecture
+        final forkSettingsIndex = buttonIndex; // FORK: fiche-depuis-lecture
+
         buttons.add(
           ListenableBuilder(
             listenable: SleepTimerService(),
@@ -159,7 +180,7 @@ class TrackChapterControls extends StatelessWidget {
                   isShaderActive ||
                   isZoomActive;
               return _buildTrackButton(
-                buttonIndex: 0,
+                buttonIndex: forkSettingsIndex, // FORK: fiche-depuis-lecture
                 icon: Symbols.tune_rounded,
                 isActive: isActive,
                 checked: isActive,

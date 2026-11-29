@@ -203,3 +203,21 @@ upstream sur une matrice de cas et compare son résultat à celui de la copie. L
 Conséquences : une divergence de l'upstream fait échouer le test au lieu de passer inaperçue ; à la fusion, on
 adapte la copie (ou le test, si seuls les éléments testés du widget ont été renommés). D15 reste la règle par défaut
 pour les classes de service.
+
+## D17 — Connaître la pile de navigation (2026-11-29)
+Contexte : `fiche-depuis-lecture` doit savoir quel écran se trouve sous le lecteur : la même fiche (CA4) ou la fiche
+d'un bonus. Flutter ne donne aucun accès public à la pile d'un `Navigator`.
+Décision : le fork connaît la pile par **un seul** `NavigatorObserver`, `ForkRouteHistory`
+(`lib/fork/player_details/route_history.dart`). Il est branché par un champ et une entrée de la liste `observers:`
+du `Navigator` de profil (`profile_session_screen.dart`, lignes `// FORK:`). On le retrouve par
+`ForkRouteHistory.of(navigator)`. Les routes qu'il faut reconnaître sont marquées par un `Expando`
+(`forkTagDetailRoute`), une ligne `// FORK:` dans l'écran concerné. Trois conditions :
+1. **Lecture seule** : l'observateur et ses marques ne déclenchent aucune navigation. Le fork ne navigue pas plus
+   que l'upstream, à une exception près : le retrait de la fiche identique sous le lecteur
+   (`fiche-depuis-lecture`, CA4).
+2. Une route sort de la liste à `didPop`, `didRemove` et `didReplace` (remplacée à la même position).
+3. **Un seul observateur du fork par `Navigator`**, réutilisé par les fonctionnalités suivantes. On ne crée pas de
+   second observateur ; on étend celui-ci, ou on ajoute une marque.
+Conséquences : un chemin qui pousse sur un autre `Navigator` (racine) n'est pas observé. La fonctionnalité doit alors
+garder un comportement par défaut sûr (ici, pas de dédoublonnage, pas de bouton pour un clip). Le déplacer vers
+`lib/fork/navigation/` sera à faire quand une deuxième fonctionnalité s'en servira.

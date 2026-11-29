@@ -2470,6 +2470,7 @@ class _Translations$fork$fr extends Translations$fork$en {
 	@override late final _Translations$fork$about$fr about = _Translations$fork$about$fr._(_root);
 	@override late final _Translations$fork$update$fr update = _Translations$fork$update$fr._(_root);
 	@override late final _Translations$fork$recentRequests$fr recentRequests = _Translations$fork$recentRequests$fr._(_root);
+	@override late final _Translations$fork$playerDetails$fr playerDetails = _Translations$fork$playerDetails$fr._(_root);
 }
 
 // Path: appIcon.names
@@ -3452,6 +3453,17 @@ class _Translations$fork$recentRequests$fr extends Translations$fork$recentReque
 	// Translations
 	@override String get title => 'Demandes récentes';
 	@override late final _Translations$fork$recentRequests$badge$fr badge = _Translations$fork$recentRequests$badge$fr._(_root);
+}
+
+// Path: fork.playerDetails
+class _Translations$fork$playerDetails$fr extends Translations$fork$playerDetails$en {
+	_Translations$fork$playerDetails$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Fiche de la série';
+	@override String get movie => 'Fiche du film';
 }
 
 // Path: fork.recentRequests.badge
@@ -5823,6 +5835,8 @@ extension on TranslationsFr {
 			'fork.recentRequests.badge.declined' => 'Refusé',
 			'fork.recentRequests.badge.deleted' => 'Supprimé',
 			'fork.recentRequests.badge.blocked' => 'Bloqué',
+			'fork.playerDetails.show' => 'Fiche de la série',
+			'fork.playerDetails.movie' => 'Fiche du film',
 			_ => null,
 		};
 	}

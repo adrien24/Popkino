@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../fork/player_details/route_history.dart'; // FORK: fiche-depuis-lecture
 import '../focus/focusable_action_bar.dart';
 import '../focus/focusable_button.dart';
 import '../focus/focusable_wrapper.dart';
@@ -158,6 +159,10 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _actionBarKey.currentState?.requestFocusOnFirst();
+      if (mounted) {
+        // FORK: fiche-depuis-lecture
+        forkTagDetailRoute(ModalRoute.of(context), ForkDetailTag.catalog(widget.item)); // FORK: fiche-depuis-lecture
+      }
     });
   }
 

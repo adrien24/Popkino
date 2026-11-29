@@ -2610,6 +2610,10 @@
         "deleted": "Deleted",
         "blocked": "Blocked"
       }
+    },
+    "playerDetails": {
+      "show": "Series details",
+      "movie": "Movie details"
     }
   }
 }

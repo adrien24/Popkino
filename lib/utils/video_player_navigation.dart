@@ -17,6 +17,7 @@ import '../providers/watch_state_store.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/models/watch_copy.dart';
 import '../screens/video_player_screen.dart';
+import '../fork/player_details/player_details_navigation.dart'; // FORK: fiche-depuis-lecture
 import '../services/external_player_service.dart';
 import '../services/local_playback_history.dart';
 import '../services/offline_watch_sync_service.dart';
@@ -467,6 +468,10 @@ Future<bool?> navigateToVideoPlayer(
       appLogger.w('External player launch failed, falling back to built-in player', error: e);
     }
 
+    // FORK: fiche-depuis-lecture — wait (≤ 1.5 s) for a player the fork left under a detail page to retire
+    bool forkActive() => VideoPlayerScreenState.isNavigationActive(launchIdentity); // FORK: fiche-depuis-lecture
+    final forkRetiring = forkCoveredPlayerRetirement(navigator, forkActive); // FORK: fiche-depuis-lecture
+    if (forkRetiring != null) await forkRetiring; // FORK: fiche-depuis-lecture
     // Prevent stacking an identical video player when already active.
     if (!usePushReplacement && VideoPlayerScreenState.isNavigationActive(launchIdentity)) {
       appLogger.d(

@@ -1,4 +1,5 @@
 import 'package:plezy/fork/fork_identity.dart'; // FORK: identité Popkino
+import 'package:plezy/fork/player_details/route_history.dart'; // FORK: fiche-depuis-lecture
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -373,6 +374,7 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
   final _musicRouteObserver = MusicUiRouteObserver();
   final _miniPlayerInsets = MiniPlayerInsetController();
   final _settingsRouteTracker = SettingsRouteTracker();
+  final _forkRouteHistory = ForkRouteHistory(); // FORK: fiche-depuis-lecture
 
   @override
   void initState() {
@@ -432,6 +434,7 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
                       _routeObserver,
                       _musicRouteObserver,
                       _settingsRouteTracker,
+                      _forkRouteHistory, // FORK: fiche-depuis-lecture
                       BackKeySuppressorObserver(),
                     ],
                     onGenerateRoute: _onGenerateRoute,

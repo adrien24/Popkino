@@ -42,6 +42,10 @@
       "notEnoughSpace": "Espace insuffisant pour télécharger la mise à jour.",
       "signatureConflict": "Cette version est signée avec une autre clé que celle installée. Désinstallez Popkino puis installez-la : vos serveurs devront être ajoutés à nouveau.",
       "installFailed": "L'installation a échoué."
+    },
+    "playerDetails": {
+      "show": "Fiche de la série",
+      "movie": "Fiche du film"
     }
   },
   "settings": {

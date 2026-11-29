@@ -280,6 +280,25 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                     final sourceSubtitleSidecars = _sourceSubtitleSidecarsForControls();
                     final sourceSubtitleTracks = _sourceSubtitleTracksForControls();
 
+                    ForkPlayerDetails.bind(
+                      // FORK: fiche-depuis-lecture — lets the controls open the title's detail page
+                      player!,
+                      ForkPlayerDetails(
+                        metadata: _playbackSession?.metadata ?? _currentMetadata,
+                        isLive: widget.isLive,
+                        isOffline: widget.isOffline,
+                        beginExit: () {
+                          // Same exit as Back, with a full stop; null when Back would not leave.
+                          if (_routeExitOperation != null || _isHandlingBack || _showStillWatchingPrompt) return null;
+                          unawaited(_exitPlayerRoute(navigateHome: false, stop: true));
+                          final exit = _routeExitOperation;
+                          // Native auto-PiP stays armed until dispose: Home meanwhile would PiP the detail page.
+                          if (exit != null && _pipInitialized) unawaited(PipService.setAutoPipReady(ready: false));
+                          return exit;
+                        },
+                      ),
+                    ); // FORK: fiche-depuis-lecture
+
                     return Video(
                       player: player!,
                       hasFirstFrame: _firstFrame.uiReady,

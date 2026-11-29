@@ -2610,6 +2610,10 @@
         "deleted": "Supprimé",
         "blocked": "Bloqué"
       }
+    },
+    "playerDetails": {
+      "show": "Fiche de la série",
+      "movie": "Fiche du film"
     }
   }
 }

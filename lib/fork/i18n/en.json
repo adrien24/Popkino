@@ -42,6 +42,10 @@
       "notEnoughSpace": "Not enough space to download the update.",
       "signatureConflict": "This version is signed with a different key than the installed one. Uninstall Popkino then install it again: you will need to add your servers again.",
       "installFailed": "The installation failed."
+    },
+    "playerDetails": {
+      "show": "Series details",
+      "movie": "Movie details"
     }
   },
   "settings": {

@@ -2598,6 +2598,10 @@
         "deleted": "",
         "blocked": ""
       }
+    },
+    "playerDetails": {
+      "show": "",
+      "movie": ""
     }
   }
 }
