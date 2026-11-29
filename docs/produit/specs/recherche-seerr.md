@@ -1,7 +1,7 @@
 # Recherche : ce qui est sur le serveur et ce qu'on peut demander
 
 Statut : validée (2026-11-29)            Priorité : Should
-Dernière mise à jour : 2026-11-29 (CA24 précisé en recette)
+Dernière mise à jour : 2026-11-29 (livré)
 
 ## Problème
 
@@ -188,7 +188,7 @@ place quand Overseerr indique qu'il manque des saisons, aucun badge sans Oversee
 
 - Recette sur la Fire TV Stick (2026-11-29), deux passes, APK release avec le correctif de l'apostrophe (T8). Aucune
   demande envoyée à Overseerr (0 ligne `Seerr POST` sur les deux passes). Suite complète verte (9285 tests), dont
-  les tests ajoutés pour CA17 et CA6b. Pas encore commité ni fusionné.
+  les tests ajoutés pour CA17 et CA6b. Livré le 2026-11-29 : commit 916146cb4, fusionné sur main (3d6e52ca4) et poussé.
 - Vérifié sur la TV :
   - « top boy » : Top Boy en tête, « Demandé », sans nom de bibliothèque ; liste mélangée d'un coup, 8 titres
     d'Overseerr (CA1, CA4, CA5) ;
