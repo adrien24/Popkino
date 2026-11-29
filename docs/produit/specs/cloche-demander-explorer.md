@@ -72,13 +72,15 @@ Explorer change). Spec validée par l'utilisateur le 2026-11-29.
 
 ## Livraison
 
+- Livré le 2026-11-29 : commit 4449493b3, poussé sur main après validation de l'utilisateur. Les 2 tests manuels
+  ci-dessous restent à faire.
 - Recette du 2026-11-29, branche `feat/cloche-demander-explorer` : tests automatiques verts (dont le test de CA1 ;
   suite complète verte hors le test instable connu n° 19, qui passe seul).
 - Sur la Fire TV Stick : fiche Explorer d'Invincible ouverte depuis la Recherche, la cloche est visible sur le bouton
   « Demander » (capture vérifiée). Aucune demande envoyée.
 - CA1 : OK (TV et tests). CA2 : OK pour la fiche Explorer (TV) et la fiche série (inchangée, déjà conforme) ; fenêtre
   de demande à revoir à la main. CA3 : OK par les tests ; focus et ordre à confirmer à la main.
-- Tests manuels restants :
+- Tests manuels restants (pas encore faits) :
   1. sur la fiche d'Invincible, Gauche et Droite depuis la cloche : même ordre et même focus d'arrivée qu'avant, nom
      « Demander » affiché au focus ;
   2. OK sur la cloche : la fenêtre de demande s'ouvre, son bouton « Demander » garde sa flèche ; Retour rend le focus
